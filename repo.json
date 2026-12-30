@@ -1,0 +1,17 @@
+{
+ "name": "My Source",
+ "description": "AimDot - a dot in the centre of the screen.",
+ "packages": [
+  {
+   "id": "com.example.aimdot",
+   "name": "AimDot",
+   "version": "1.0",
+   "author": "You",
+   "description": "A small fixed dot in the centre of the screen, above every app.",
+   "section": "Overlay",
+   "file": "packages/com.example.aimdot-1.0.json",
+   "sha256": "5a416a7d3b9b1fc8329d54ce0d6c2c43ebc16bebc294efb1c407db576d7b3f9e"
+  }
+ ],
+ "icon": "icon.png"
+}
