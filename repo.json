@@ -11,6 +11,16 @@
    "section": "Overlay",
    "file": "packages/com.example.aimdot-1.0.json",
    "sha256": "5a416a7d3b9b1fc8329d54ce0d6c2c43ebc16bebc294efb1c407db576d7b3f9e"
+  },
+  {
+   "id": "com.example.autor2",
+   "name": "AutoR2",
+   "version": "1.0",
+   "author": "You",
+   "description": "Press D-pad Up on a game controller to toggle repeated R2 presses. Use with target injection into the game.",
+   "section": "Gamepad",
+   "file": "packages/com.example.autor2-1.0.json",
+   "sha256": "6b4adc0ad9273276d48432a18cc06e22970acc036c25ebd990904164d0b70c9a"
   }
  ],
  "icon": "icon.png"

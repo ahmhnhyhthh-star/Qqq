@@ -1,0 +1,10 @@
+{
+ "id": "com.example.autor2",
+ "name": "AutoR2",
+ "version": "1.0",
+ "author": "You",
+ "description": "Press D-pad Up on a game controller to toggle repeated R2 presses. Use with target injection into the game.",
+ "section": "Gamepad",
+ "prefs": [],
+ "script": "// AutoR2 - press D-pad Up on a game controller to toggle an autoclicker on R2.\n// Best effort: needs injection into the game process and a game that polls GameController values.\n\nlet r2 = null, held = false, active = false, click = false, hooked = false;\n\nfunction controller() {\n  const C = cls(\"GCController\");\n  if (!C) return null;\n  const list = C.controllers();\n  return list && list.length ? list[0] : null;\n}\n\nfunction pad() {\n  const c = controller();\n  if (!c || !c.respondsToSelector_(\"extendedGamepad\")) return null;\n  return c.extendedGamepad() || null;\n}\n\nfunction same(a, b) {\n  return a === b || (a && b && a.isEqual_(b));\n}\n\nfunction ensureHooks() {\n  if (hooked) return;\n  const a = hook(\"GCControllerButtonInput\", \"value\", (self, orig) => {\n    if (active && r2 && same(self, r2)) return click ? 1 : 0;\n    return orig();\n  });\n  const b = hook(\"GCControllerButtonInput\", \"pressed\", (self, orig) => {\n    if (active && r2 && same(self, r2)) return click;\n    return orig();\n  });\n  hooked = !!(a && b);\n  if (hooked) log(\"AutoR2 hooks installed\");\n}\n\nevery(0.05, () => {\n  const p = pad();\n  if (!p) return;\n  ensureHooks();\n  r2 = p.rightTrigger();\n  const up = p.dpad().up();\n  const down = !!up.pressed();\n  if (down && !held) {\n    active = !active;\n    click = false;\n    log(\"AutoR2\", active ? \"on\" : \"off\");\n  }\n  held = down;\n});\n\nevery(0.05, () => { if (active) click = !click; });\n"
+}
