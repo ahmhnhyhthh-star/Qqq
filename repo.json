@@ -5,12 +5,12 @@
   {
    "id": "com.example.aimdot",
    "name": "AimDot",
-   "version": "1.0",
+   "version": "1.1",
    "author": "You",
    "description": "A small fixed dot in the centre of the screen, above every app.",
    "section": "Overlay",
-   "file": "packages/com.example.aimdot-1.0.json",
-   "sha256": "5a416a7d3b9b1fc8329d54ce0d6c2c43ebc16bebc294efb1c407db576d7b3f9e"
+   "file": "packages/com.example.aimdot-1.1.json",
+   "sha256": "8a3ab5f8d98e059ae7e09ed1fb0829513bedd0853694b1d532b5c3ec2bbe7b48"
   },
   {
    "id": "com.example.autor2",
